@@ -1,0 +1,209 @@
+{
+  "signals": {
+    "customers": 200000,
+    "churn_like_pct": 61.2,
+    "active_dec_2025": 77502,
+    "bill_usage_correlation": 0.617,
+    "bill_jumps_sample": 313670,
+    "bill_jump_billing_complaint_overlap": 34916,
+    "multi_category_quarters": 24421,
+    "avg_categories_per_customer_quarter": 1.99,
+    "top_complaint_category": [
+      "billing",
+      26758
+    ],
+    "reference_docs": 1000,
+    "subcategories_with_doc": 39,
+    "unique_agent_templates_100k": 29,
+    "agent_top5_share_pct": 35.7
+  },
+  "options": [
+    {
+      "option": "Agent tutarlilik denetimi (SOP uyum skoru)",
+      "group": "Custom / Analytics",
+      "business_value": 10,
+      "data_readiness": 10,
+      "document_alignment": 8,
+      "feasibility": 8,
+      "differentiation": 10,
+      "total_score": 46,
+      "notes": "Dokumanda adi gecmese de verinin en guclu gizli problemi: 29 agent sablonu, SOP uygulanmiyor."
+    },
+    {
+      "option": "RAG Evaluation Harness (precision@k)",
+      "group": "RAG",
+      "business_value": 8,
+      "data_readiness": 10,
+      "document_alignment": 10,
+      "feasibility": 9,
+      "differentiation": 8,
+      "total_score": 45,
+      "notes": "39 alt kategori + 1000 dokuman + ground-truth etiket var. Dokumanin RAG icin en net baslangic noktasi."
+    },
+    {
+      "option": "Agent Copilot (SOP-grounded cevap)",
+      "group": "LLM + RAG",
+      "business_value": 10,
+      "data_readiness": 9,
+      "document_alignment": 9,
+      "feasibility": 7,
+      "differentiation": 9,
+      "total_score": 44,
+      "notes": "Agent yanitlari cok tekrarli (~29 sablon). SOP ile zenginlestirme acik is degeri."
+    },
+    {
+      "option": "Billing / Bundle kok neden EDA + kohort",
+      "group": "Classical / EDA",
+      "business_value": 10,
+      "data_readiness": 10,
+      "document_alignment": 8,
+      "feasibility": 10,
+      "differentiation": 6,
+      "total_score": 44,
+      "notes": "Billing sikayetleri baskin. Is birimine en hizli sunulabilir; teknik derinlik dusuk."
+    },
+    {
+      "option": "Churn prediction (ML tabular)",
+      "group": "ML",
+      "business_value": 9,
+      "data_readiness": 9,
+      "document_alignment": 8,
+      "feasibility": 8,
+      "differentiation": 7,
+      "total_score": 41,
+      "notes": "Churn-benzeri oran %61.2. Tenure + sikayet + harcama feature'lari guclu."
+    },
+    {
+      "option": "Support assistant (full RAG bot)",
+      "group": "RAG",
+      "business_value": 9,
+      "data_readiness": 9,
+      "document_alignment": 10,
+      "feasibility": 6,
+      "differentiation": 7,
+      "total_score": 41,
+      "notes": "Evaluation harness'in uzerine insa edilir; tek basina capstone icin genis kapsam."
+    },
+    {
+      "option": "Anomali: fatura sicramasi -> billing sikayeti",
+      "group": "ML",
+      "business_value": 9,
+      "data_readiness": 8,
+      "document_alignment": 7,
+      "feasibility": 8,
+      "differentiation": 8,
+      "total_score": 40,
+      "notes": "Bill jump sonrasi billing sikayeti overlap var; bundle/fatura hikayesine oturuyor."
+    },
+    {
+      "option": "Auto-triage & routing (LLM/classifier)",
+      "group": "LLM / ML",
+      "business_value": 8,
+      "data_readiness": 10,
+      "document_alignment": 8,
+      "feasibility": 8,
+      "differentiation": 6,
+      "total_score": 40,
+      "notes": "Ground-truth category/subcategory mevcut; iyi benchmark ama capstone'ta sürpriz dusuk."
+    },
+    {
+      "option": "Logistic regression churn baseline",
+      "group": "Classical",
+      "business_value": 8,
+      "data_readiness": 9,
+      "document_alignment": 8,
+      "feasibility": 9,
+      "differentiation": 5,
+      "total_score": 39,
+      "notes": "Yorumlanabilir baseline; modern churn modelinin altina konabilir."
+    },
+    {
+      "option": "Association analysis (category co-occurrence)",
+      "group": "Classical / EDA",
+      "business_value": 7,
+      "data_readiness": 9,
+      "document_alignment": 8,
+      "feasibility": 9,
+      "differentiation": 6,
+      "total_score": 39,
+      "notes": "Ayni ceyrekte coklu kategori: 24,421 vaka — bundle etkisini destekler."
+    },
+    {
+      "option": "Complaint auto-summarizer (LLM)",
+      "group": "LLM",
+      "business_value": 7,
+      "data_readiness": 10,
+      "document_alignment": 7,
+      "feasibility": 8,
+      "differentiation": 5,
+      "total_score": 37,
+      "notes": "2M chat var ama is etkisi ozetten tek basina dusuk; copilot/triage'a gore zayif."
+    },
+    {
+      "option": "Sentiment / frustration -> churn risk (LLM)",
+      "group": "LLM",
+      "business_value": 8,
+      "data_readiness": 9,
+      "document_alignment": 7,
+      "feasibility": 6,
+      "differentiation": 7,
+      "total_score": 37,
+      "notes": "Tenure arttikca sikayet artiyor; LLM maliyeti ve subjektif skor zayif taraf."
+    },
+    {
+      "option": "Self-service FAQ bot + deflection",
+      "group": "RAG",
+      "business_value": 8,
+      "data_readiness": 8,
+      "document_alignment": 8,
+      "feasibility": 6,
+      "differentiation": 6,
+      "total_score": 36,
+      "notes": "KB var ama deflection olcum verisi yok; etki iddia etmek zor."
+    },
+    {
+      "option": "Complaint text classifier (transformer)",
+      "group": "ML",
+      "business_value": 7,
+      "data_readiness": 10,
+      "document_alignment": 7,
+      "feasibility": 7,
+      "differentiation": 4,
+      "total_score": 35,
+      "notes": "Veri bol ama bootcamp'te cok gorulen, is hikayesi zayif proje."
+    },
+    {
+      "option": "Customer segmentation (embeddings)",
+      "group": "ML",
+      "business_value": 7,
+      "data_readiness": 8,
+      "document_alignment": 6,
+      "feasibility": 7,
+      "differentiation": 5,
+      "total_score": 33,
+      "notes": "200K musteri iyi ama is karari net degil; EDA'dan turetilmeli."
+    },
+    {
+      "option": "Regression: bill_amount ~ usage + city + age",
+      "group": "Classical",
+      "business_value": 5,
+      "data_readiness": 9,
+      "document_alignment": 7,
+      "feasibility": 9,
+      "differentiation": 3,
+      "total_score": 33,
+      "notes": "Korelasyon 0.617 — bundle fiyatlandirmayi aciklamaz, egzersiz gibi kalir."
+    },
+    {
+      "option": "Time-series forecasting (usage/bill)",
+      "group": "Classical",
+      "business_value": 6,
+      "data_readiness": 7,
+      "document_alignment": 7,
+      "feasibility": 7,
+      "differentiation": 4,
+      "total_score": 31,
+      "notes": "Irregular time series (eksik aylar) nedeniyle ekstra is; is hikayesi orta."
+    }
+  ]
+}

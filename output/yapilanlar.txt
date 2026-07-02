@@ -1,0 +1,276 @@
+================================================================================
+BUNDLEKOM CAPSTONE — YAPILANLAR DOKUMANI
+================================================================================
+Olusturulma: 2026-07-03 00:21
+Proje      : Billing/Bundle Kok Neden Analizi + Agent Tutarlilik Denetimi
+Durum      : EDA tamamlandi, sunuma hazir ciktilar uretildi
+
+================================================================================
+BOLUM 1 — PROJENIN AMACI (NE YAPMAK ISTIYORUZ?)
+================================================================================
+
+Bundlekom, mobil + ev internetini tek paket (bundle) olarak satan hayali bir
+Turk telekom operatorudur. Capstone'un amaci ham veriyi teknik bir demo
+olmak icin degil, IS BIRIMINE SUNULABİLIR bir problem tanimina donusturmek.
+
+Tek cumlelik hedef:
+  "Musteriler neden bundle/fatura konusunda sikayet ediyor, agentlar neden
+   ayni soruna farkli cevap veriyor ve 1000 adet resmi SOP neden sahada
+   uygulanmiyor — veriyle kanitlayalim."
+
+Bu proje su sorulara cevap vermek icin tasarlandi:
+
+  1) En cok hangi sikayet turleri geliyor? Bundle/fatura gercekten baskin mi?
+  2) Abonelik suresi arttikca sikayet artiyor mu? (birikimli musteri acisi)
+  3) Bazi abonelerde neden 36 ay veri yok? (veri kaybi mi, churn mu?)
+  4) Agentlar ayni alt kategoride ne kadar farkli konusuyor?
+  5) Resmi SOP dokumanlari ile agent cevaplari ne kadar ortusuyor?
+  6) Fatura sicramasi olan aylarda billing sikayeti artiyor mu?
+
+Sunumda anlatilacak hikaye:
+  Fatura sorunu -> musteri sikayet ediyor -> agent tutarsiz cevap veriyor
+  -> oysa SOP'ta net prosedur var -> operasyonel cozum onerisi
+
+
+================================================================================
+BOLUM 2 — VERI KAYNAKLARI VE KAPSAM
+================================================================================
+
+Kullanilan dosyalar (capstone/data/):
+
+  customer.json.gz
+    - 200.000 abone profili (customer_id, city, birth_year)
+    - Tum tablolarin birlestirme anahtari
+
+  customer_spending.json.gz
+    - ~4 milyon satir: aylik fatura (USD) + GB kullanimi
+    - Donem: 202301 - 202512 (36 ay)
+    - Not: Her abonede 36 satir yok (churn / yeni abonelik)
+
+  customer_complaints.json.gz
+    - 2.163.345 sikayet kaydi
+    - 10 kategori, 39 alt kategori
+    - Her kayitta tam chat gecmisi (customer + agent)
+
+  reference_material.json.gz
+    - 1.000 adet markdown SOP dokumani
+    - 39 alt kategori ile eslesen resmi cozum adimlari
+
+Referans dokuman:
+  capstone/docs/Bundlekom_Dataset_Guide.docx
+  capstone/output/secilen_yaklasim_gerekcesi.txt
+
+
+================================================================================
+BOLUM 3 — YAPILAN CALISMALAR (ADIM ADIM)
+================================================================================
+
+Adim 1 — Veri erisim sorunu cozuldu
+  - Git LFS pointer dosyalari gercek veri ile degistirildi
+  - 4 veri dosyasi local ortamda acilir hale getirildi
+
+Adim 2 — Dataset Guide incelendi
+  - Senaryo, sema ve capstone secenekleri cikarildi
+  - Dokuman metni: capstone/output/dataset_guide.txt
+
+Adim 3 — Capstone secenekleri veriyle puanlandi
+  - 17+ fikir is degeri / veri uyumu / teknik yuk acisindan degerlendirildi
+  - Script: capstone/option_fit_analysis.py
+  - Cikti : capstone/output/option_fit_scores.json
+
+Adim 4 — Secim gerekcesi dokumani yazildi
+  - "Neden bu secenek?" sorusuna veri destekli cevap
+  - Ilk 3 fikir karsilastirmasi
+  - Cikti : capstone/output/secilen_yaklasim_gerekcesi.txt
+
+Adim 5 — Ana EDA calistirildi
+  - Script: capstone/capstone_eda.py
+  - Asagidaki tum CSV/JSON/TXT ciktilari uretildi
+  - Executive summary guncellendi
+
+Adim 6 — Sunum materyalleri hazirlandi
+  - 14 slaytlik metin taslagı: capstone/output/sunum_slayt_taslagi.txt
+  - 7 adet grafik (PNG): capstone/output/charts/
+  - Script: capstone/generate_charts.py
+  - Icerik: slayt basligi, icerik, konusma notu, grafik eslestirme,
+    20 dk zaman plani, sik sorulan sorular ve hazir cevaplar
+
+
+================================================================================
+BOLUM 4 — URETILEN CIKTILAR (SUNUM DOSYALARI)
+================================================================================
+
+capstone/output/
+  executive_summary.json          -> Ozet metrikler (JSON)
+  complaints_by_category.csv      -> 10 kategori dagilimi
+  complaints_by_subcategory.csv   -> 39 alt kategori dagilimi
+  complaints_by_month.csv         -> Aylik sikayet trendi
+  complaints_by_city.csv          -> Sehir bazli sikayet
+  tenure_vs_complaints.csv        -> Abonelik suresi vs sikayet
+  tenure_months_distribution.csv  -> Kac ay verisi olan kac abone var
+  agent_inconsistency_full.csv    -> Alt kategori bazli agent cesitliligi
+  agent_examples_billing.txt      -> Billing icin ornek agent yanitlari
+  secilen_yaklasim_gerekcesi.txt  -> Secim savunma dokumani
+  sunum_slayt_taslagi.txt         -> 14 slayt + konusma notlari + SSS
+  yapilanlar.txt                  -> Bu dosya
+
+capstone/output/charts/
+  00_ozet_metrikler.png           -> 4 KPI karti (acilis/kapanis)
+  01_kategori_pasta.png           -> 10 kategori pasta grafigi
+  02_top10_alt_kategori.png       -> Top 10 alt kategori bar
+  03_tenure_vs_sikayet.png        -> Tenure vs ortalama sikayet
+  04_tenure_dagilimi.png          -> Abone omru histogram
+  05_agent_cesitlilik_billing.png -> Billing agent cesitliligi
+  06_aylik_sikayet_trendi.png     -> 36 ay sikayet trendi
+
+Scriptler:
+  capstone/analyze.py             -> Ilk problem ozeti
+  capstone/option_fit_analysis.py -> Secenek puanlama
+  capstone/capstone_eda.py        -> Tam EDA + yapilanlar uretimi
+  capstone/generate_charts.py     -> Sunum grafikleri
+
+
+================================================================================
+BOLUM 5 — ANA BULGULAR (VERI KANITLARI)
+================================================================================
+
+5.1 Genel kapsam
+  - Toplam abone              : 200,000
+  - Toplam sikayet            : 2,163,345
+  - Referans SOP dokumani     : 1,000
+  - Eslesen alt kategori      : 39/39
+
+5.2 Billing / bundle sikayeti baskin
+  - Billing sikayet sayisi    : 583,042
+  - Tum sikayetler icindeki pay: %26.95
+  - En yogun 4 alt kategori billing grubunda (plan_mismatch, unexpected_fee,
+    refund_request, overcharge)
+
+  Top 10 alt kategori:
+    - billing/plan_mismatch: 146,600 sikayet
+    - billing/refund_request: 145,784 sikayet
+    - billing/unexpected_fee: 145,351 sikayet
+    - billing/overcharge: 145,307 sikayet
+    - data/tethering_issue: 83,505 sikayet
+    - data/data_limit_exceeded: 83,432 sikayet
+    - data/no_data: 83,352 sikayet
+    - data/slow_data: 82,662 sikayet
+    - coverage/no_signal: 76,065 sikayet
+    - coverage/indoor_coverage: 75,778 sikayet
+
+5.3 "36 ay yok" = veri kaybi degil
+  - Tam 36 ay verisi olan     : 49,619 abone
+  - Kismi gecmisi olan        : 150,381 abone
+  - Churn-benzeri oran        : %61.25
+  - Yorum: Abone omru (giris/cikis) nedeniyle eksik ay normaldir.
+
+5.4 Tenure arttikca sikayet artiyor
+    - 1-6 ay       | abone: 28,144 | ort. sikayet: 2.86 | medyan: 2.00
+    - 7-12 ay      | abone: 28,810 | ort. sikayet: 5.66 | medyan: 5.00
+    - 13-24 ay     | abone: 53,867 | ort. sikayet: 9.69 | medyan: 9.00
+    - 25-35 ay     | abone: 39,560 | ort. sikayet: 14.77 | medyan: 14.00
+    - 36 ay (tam)  | abone: 49,619 | ort. sikayet: 16.40 | medyan: 16.00
+
+  Yorum: Uzun sure kalan abone daha cok sikayet uretiyor; bundle/fatura
+  sorunu birikimli bir musteri acisi olusturuyor.
+
+5.5 Agent tutarsizligi olculebilir duzeyde
+  - Global benzersiz agent sablonu : 29
+  - En sik 5 sablonun payi         : %36.03
+
+  En sik agent ilk yanitlari:
+    - (156,291 kez) Konuyu ilgili ekibe ilettim, 24 saat icinde size geri donus yapacagiz.
+    - (156,215 kez) Yapilandirmayi kendi tarafimizdan sifirliyorum, bu birkac dakika surebilir.
+    - (155,910 kez) Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+    - (155,586 kez) Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+    - (155,373 kez) Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+    - (155,129 kez) Bir kayit olusturdum, teknik ekibimiz en kisa surede sizinle ilgilenecek.
+    - (154,948 kez) Bize ulastiginiz icin tesekkurler. Yasattigimiz sikinti icin uzgunum, hemen inceliyorum.
+    - (88,339 kez) Yasanan magduriyet icin hesabiniza bir telafi taniminlamayi degerlendiriyorum.
+    - (88,110 kez) Sizi kaybetmek istemeyiz; konuyu ivedilikle teknik ekibin ust siraya aldirdim.
+    - (87,968 kez) Sadakatiniz bizim icin cok degerli; sorununuzu en kisa surede cozecegiz.
+
+  Yorum: 2 milyon+ sikayet icinde cok az cesitlilik; ayni soruna farkli
+  muamele iddiasi veriyle destekleniyor. Detay:
+  agent_inconsistency_full.csv
+
+5.6 SOP var ama uygulama zayif (basit uyum olcumu)
+  - Genel SOP kelime/adim uyumu  : %35.04
+  - Billing sikayetlerinde uyum  : %35.07
+  - Yontem: Agent ilk yanitindaki kelimeler vs ilgili SOP adimlari
+  - Not: Full RAG degil; sunum icin yorumlanabilir basit metrik
+
+5.7 Fatura sicramasi -> billing sikayeti baglantisi
+  - Tespit edilen fatura sicramasi     : 784,334
+  - Ayni ay billing sikayeti olan      : 87,311
+  - Sicrama sonrasi sikayet orani      : %11.13
+  - Yorum: Beklenmedik fatura artisi bundle sikayetlerini tetikliyor.
+
+
+================================================================================
+BOLUM 6 — IS BIRIMINE ONERILER (SUNUM FINALI)
+================================================================================
+
+  1. Billing alt kategorileri (plan_mismatch, unexpected_fee) icin standart
+     agent playbook olusturulmali.
+
+  2. Fatura sicramasi tespit edilen aboneler oncelikli inceleme kuyruguna
+     alinmali (proaktif arama / aciklama).
+
+  3. Agent KPI'ina "SOP uyum skoru" eklenmeli — ayni alt kategoride ayni
+     cozum adimlari uygulanmali.
+
+  4. Tenure uzun aboneler icin bundle fatura gozden gecirme programi
+     (birikimli sikayet onleme).
+
+  5. Gelecek faz (capstone sonrasi): SOP-grounded agent copilot / RAG eval.
+
+
+================================================================================
+BOLUM 7 — SUNUM AKISI ONERISI (20 DAKIKA)
+================================================================================
+
+  [0-2 dk]  Bundlekom senaryosu + veri kapsami
+  [2-7 dk]  Billing sikayetleri baskin mi? (tablo + %27)
+  [7-10 dk] Tenure analizi + "eksik ay veri kaybi degil" mesaji
+  [10-15 dk] Agent tutarsizligi + ornek yanitlar (billing)
+  [15-18 dk] SOP var ama uygulanmiyor + fatura sicramasi bulgusu
+  [18-20 dk] Is onerileri + soru-cevap
+
+  Kullanilacak dosyalar:
+    - complaints_by_subcategory.csv (projector)
+    - tenure_vs_complaints.csv
+    - agent_examples_billing.txt
+    - secilen_yaklasim_gerekcesi.txt (soru gelirse)
+
+
+================================================================================
+BOLUM 8 — BILINCI OLARAK YAPMADIKLARIMIZ
+================================================================================
+
+  X Full RAG bot / LLM agent kurulumu
+  X Transformer ile text classifier egitimi
+  X Churn modeli yarisma metrikleri (AUC/F1 odakli sunum)
+  X Zaman serisi / regresyon egzersizi
+  X "Eksik 36 ay verisini doldurma" (yanlis problem tanimi)
+
+  Neden: Capstone hedefimiz teknik derinlik degil; tartisilabilir is fikri
+  ve veri destekli kanit. Bu yaklasim secilen_yaklasim_gerekcesi.txt'de
+  detayli savunulmustur.
+
+
+================================================================================
+BOLUM 9 — TEKRAR CALISTIRMA
+================================================================================
+
+  cd capstone
+  python capstone_eda.py
+  python generate_charts.py
+
+  capstone_eda.py  -> CSV/JSON + yapilanlar.txt
+  generate_charts.py -> output/charts/*.png grafikleri
+
+
+================================================================================
+SON
+================================================================================

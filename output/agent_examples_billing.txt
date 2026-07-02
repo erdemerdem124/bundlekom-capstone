@@ -1,0 +1,31 @@
+BILLING ALT KATEGORILERINDE ORNEK AGENT YANITLARI
+========================================================================
+
+## plan_mismatch
+1. (10,720 kez) Konuyu ilgili ekibe ilettim, 24 saat icinde size geri donus yapacagiz.
+2. (10,597 kez) Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+3. (10,583 kez) Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+4. (10,549 kez) Yapilandirmayi kendi tarafimizdan sifirliyorum, bu birkac dakika surebilir.
+5. (10,537 kez) Bir kayit olusturdum, teknik ekibimiz en kisa surede sizinle ilgilenecek.
+
+## unexpected_fee
+1. (10,570 kez) Bize ulastiginiz icin tesekkurler. Yasattigimiz sikinti icin uzgunum, hemen inceliyorum.
+2. (10,533 kez) Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+3. (10,523 kez) Yapilandirmayi kendi tarafimizdan sifirliyorum, bu birkac dakika surebilir.
+4. (10,444 kez) Konuyu ilgili ekibe ilettim, 24 saat icinde size geri donus yapacagiz.
+5. (10,437 kez) Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+
+## overcharge
+1. (10,580 kez) Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+2. (10,559 kez) Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+3. (10,504 kez) Bir kayit olusturdum, teknik ekibimiz en kisa surede sizinle ilgilenecek.
+4. (10,477 kez) Bize ulastiginiz icin tesekkurler. Yasattigimiz sikinti icin uzgunum, hemen inceliyorum.
+5. (10,467 kez) Yapilandirmayi kendi tarafimizdan sifirliyorum, bu birkac dakika surebilir.
+
+## refund_request
+1. (10,671 kez) Yapilandirmayi kendi tarafimizdan sifirliyorum, bu birkac dakika surebilir.
+2. (10,578 kez) Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+3. (10,532 kez) Bir kayit olusturdum, teknik ekibimiz en kisa surede sizinle ilgilenecek.
+4. (10,469 kez) Bize ulastiginiz icin tesekkurler. Yasattigimiz sikinti icin uzgunum, hemen inceliyorum.
+5. (10,443 kez) Konuyu ilgili ekibe ilettim, 24 saat icinde size geri donus yapacagiz.
+

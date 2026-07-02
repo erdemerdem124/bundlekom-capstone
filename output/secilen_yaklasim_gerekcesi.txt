@@ -1,0 +1,326 @@
+================================================================================
+BUNDLEKOM CAPSTONE — SEÇİM GEREKÇESİ DOKÜMANI
+================================================================================
+Tarih    : 2026-07-03
+Veri     : 200.000 abone | 2.163.345 şikayet | 1.000 SOP dokümanı | 36 ay
+Amaç     : "Neden bu seçeneği seçtiniz?" sorusuna veri destekli, adım adım cevap
+
+--------------------------------------------------------------------------------
+1. SEÇİM KRİTERLERİMİZ (ÖNCELİK SIRASI)
+--------------------------------------------------------------------------------
+
+Capstone için teknik zorluk değil, şu kriterler belirleyici oldu:
+
+  (1) Fikir ön planda mı?
+      → Sunumda 20 dakika iş problemi ve bulgular üzerine konuşabilmeliyiz.
+      → Model mimarisi değil, "ne öğrendik, ne öneriyoruz?" anlatılmalı.
+
+  (2) Veri bunu taşıyor mu?
+      → İddialarımızın her biri sayı, tablo veya örnekle kanıtlanabilmeli.
+      → "Eksik veri var" gibi yanlış alarmlara düşmemeliyiz.
+
+  (3) Dokümanla uyumlu mu?
+      → Bundlekom_Dataset_Guide.docx'teki senaryo ve dosyalarla örtüşmeli.
+
+  (4) Teknik olarak makul mü?
+      → Full RAG bot, transformer eğitimi, zaman serisi gibi ağır işler
+        capstone süresinde fikri gölgede bırakmamalı.
+
+  (5) Bundlekom'un gerçek acısı ne?
+      → Hayali operatör: mobil+internet bundle, fatura şikayeti, agent
+        tutarsızlığı, 1000 iç SOP ama sahada uygulanmıyor.
+
+
+================================================================================
+2. VERİYLE DESTEKLENEBİLECEK İLK 3 FİKİR
+================================================================================
+
+Aşağıdaki üç fikir, veri analizi sonucunda en güçlü adaylar olarak öne çıktı.
+Hepsi yapılabilir; fark, "konuşulabilir iş hikayesi" gücünde.
+
+
+--------------------------------------------------------------------------------
+FİKİR #1 — Billing/Bundle Kök Neden Analizi + Agent Tutarsızlık Denetimi
+         [SEÇTİĞİMİZ YAKLAŞIM]
+--------------------------------------------------------------------------------
+
+  Fikir (tek cümle):
+  "Müşteriler bundle/fatura yüzünden şikayet ediyor; agentlar aynı soruna
+   farklı cevap veriyor; 1000 resmi SOP var ama uygulanmıyor."
+
+  Veri kanıtları:
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ • Billing alt kategorileri (4 adet) toplam 583.042 şikayet              │
+  │   → Tüm şikayetlerin ~%27'si (2.163.345 kayıt içinde)                   │
+  │   → plan_mismatch: 146.600 | unexpected_fee: 145.351                  │
+  │   → refund_request: 145.784 | overcharge: 145.307                       │
+  │                                                                         │
+  │ • Tenure arttıkça şikayet artıyor (churn/bundle baskısı birikiyor):    │
+  │   → 1-6 ay abone  : ort. 2,86 şikayet                                   │
+  │   → 36 ay abone   : ort. 16,40 şikayet                                  │
+  │                                                                         │
+  │ • Agent tutarsızlığı ölçülebilir:                                       │
+  │   → Tüm veride yalnızca 29 farklı ilk agent yanıtı                    │
+  │   → İlk 100K şikayette en sık 5 şablon %35,7 pay alıyor               │
+  │                                                                         │
+  │ • SOP altyapısı hazır:                                                  │
+  │   → 1.000 markdown doküman, 39 alt kategorinin tamamı eşleşiyor         │
+  │                                                                         │
+  │ • Fatura sıçraması → billing şikayeti bağlantısı:                       │
+  │   → Örneklemde 34.916 vaka (fatura artışı + aynı ay billing şikayeti)   │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  Neden güçlü fikir:
+  • Bundlekom senaryosunun tam merkezinde (bundle fatura + destek hattı).
+  • İş birimine doğrudan sunulabilir tablolar üretir.
+  • Teknik olarak EDA + basit metrikler; fikir ön planda kalır.
+
+  Zayıf taraf:
+  • "Sadece EDA" gibi görünebilir → Agent-SOP köprüsü ile derinleştirilir.
+
+
+--------------------------------------------------------------------------------
+FİKİR #2 — RAG Evaluation Harness (precision@k)
+--------------------------------------------------------------------------------
+
+  Fikir (tek cümle):
+  "1000 SOP dokümanından, müşteri şikayetine göre doğru olanı bulabiliyor
+   muyuz? precision@k ile ölçelim."
+
+  Veri kanıtları:
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ • 1.000 reference_material dokümanı — RAG için bilinçli tasarlanmış     │
+  │ • 39 alt kategori ↔ 39 SOP eşlemesi (tam kapsama)                       │
+  │ • Her şikayette ground-truth etiket var (problem_subcategory)           │
+  │   → "Doğru dokümanı bulduk mu?" sorusuna objektif cevap mümkün          │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  Neden güçlü fikir:
+  • Dataset Guide'ın RAG bölümünde en net önerilen proje.
+  • Ölçülebilir metrik (precision@k) — sunumda net sonuç.
+
+  Zayıf taraf:
+  • Sunum "embedding + vector store + retrieval pipeline"a kayar.
+  • İş problemi (bundle, agent tutarsızlığı) arka planda kalır.
+  • Fikir tartışmasından çok teknik demo tartışması olur.
+
+
+--------------------------------------------------------------------------------
+FİKİR #3 — Churn Tahmini (Tabular ML)
+--------------------------------------------------------------------------------
+
+  Fikir (tek cümle):
+  "Harcama trendi + şikayet sıklığı ile abone kaybını önceden tahmin edelim."
+
+  Veri kanıtları:
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ • Churn-benzeri abone oranı: %61,2 (son ay 202512 değil)                │
+  │ • 150.381 abonede kısmi tenure (gidiş-geliş = gerçek churn sinyali)     │
+  │ • Tenure ↑ → şikayet ↑ (feature olarak güçlü)                           │
+  │ • 4 milyon spending satırı → feature engineering mümkün                 │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  Neden güçlü fikir:
+  • Klasik, anlaşılır ML hikayesi; yorumlanabilir feature'lar.
+  • Dokümanın 5.3 ve 5.4 bölümlerinde açıkça öneriliyor.
+
+  Zayıf taraf:
+  • "Churn modeli" bootcamp'te çok yapılan bir proje — fark yaratmaz.
+  • Bundle/fatura spesifik acıyı açıklamaz; genel bir tahmin aracı olur.
+  • Sunumda model metrikleri (AUC, F1) anlatmaya kayma riski yüksek.
+
+
+================================================================================
+3. NEDEN FİKİR #1'İ SEÇTİK? (ADIM ADIM)
+================================================================================
+
+Adım 1 — Önce "eksik veri" tuzağına düşmedik
+─────────────────────────────────────────────
+  Soru   : "Bazı abonelerde neden 36 ay yok?"
+  Veri   : 150.381 abonede kısmi geçmiş; 49.619'da tam 36 ay.
+  Sonuç  : Bu veri kaybı değil; abone ömrü (churn, yeni abonelik).
+  Guide  : "not every customer has a row for every month — think about why"
+  Karar  : Analizi tenure-normalize yaparak yürütürüz. Yanlış alarm üretmeyiz.
+           → Bu, veriyi okuyabildiğimizi gösterir; fikir güvenilirliği artar.
+
+
+Adım 2 — Bundlekom'un ana acı noktasını veri doğruladı
+────────────────────────────────────────────────────────
+  Senaryo: Mobil+internet bundle; tek parça satış; fatura bundle kesiliyor.
+  Veri   : Billing 4 alt kategori = 583.042 şikayet (~%27, en baskın grup).
+          plan_mismatch ve unexpected_fee bundle anlatısıyla birebir örtüşüyor.
+  Karar  : Projenin merkezine billing/bundle kök neden analizini koyduk.
+           → "Hangi sorun?" sorusuna net, sayısal cevap var.
+
+
+Adım 3 — İkinci acı noktası: agent tutarsızlığı (veri kanıtlı)
+──────────────────────────────────────────────────────────────
+  Sorun  : Agentlar aynı konuşmuyor; kime nasıl davranıldığı bilinmiyor.
+  Veri   : 2,16 milyon chat'te yalnızca 29 farklı ilk agent yanıtı.
+          Aynı alt kategoride bile farklı çözüm yolları (iade vs teknik ekip
+          vs modem reseti) karışık dağılıyor.
+  Karar  : "Agent tutarsızlık indeksi" metriğini projeye ekledik.
+           → Bu, dokümandaki "agent copilot" fikrini alıp iş diline çeviriyor;
+              teknik RAG kurmadan fikri kanıtlıyoruz.
+
+
+Adım 4 — 1000 SOP'u hikâyeye dahil ettik (RAG kurmadan)
+───────────────────────────────────────────────────────
+  Veri   : 1.000 doküman, 39 alt kategorinin tamamına eşleşiyor.
+  Fikir  : SOP var ama agent chat'lerinde prosedür adımları görünmüyor.
+  Karar  : Full RAG bot yerine "SOP uyum skoru" (basit kelime/adım kontrolü)
+           kullanıyoruz. Aynı veri, daha az teknik yük, daha güçlü iş hikâyesi.
+           → "Bilgi var, uygulanmıyor" iddiasını kanıtlayabiliriz.
+
+
+Adım 5 — Üç veri katmanını tek hikâyede birleştirdik
+────────────────────────────────────────────────────
+  customer_spending  → "Ne ödüyor, ne kadar kullanıyor?" (fatura/GB)
+  customer_complaints → "Ne şikayet ediyor, agent ne diyor?" (chat)
+  reference_material  → "Resmi çözüm ne olmalıydı?" (SOP)
+
+  Tek başına spending analizi → sadece EDA.
+  Tek başına complaint analizi → sadece NLP.
+  Tek başına RAG → sadece teknik demo.
+
+  Üçünü birleştirince:
+  "Fatura sorunu var → müşteri şikayet ediyor → agent tutarsız cevap veriyor
+   → oysa SOP'ta net prosedür var"
+  → TAM bir operasyonel problem; konuşması 20 dakika sürer.
+
+
+Adım 6 — Sunum profiline uygunluk
+──────────────────────────────────
+  İstenen : Teknik zorluk değil; fikir + veri + tartışma.
+  Seçim   : EDA tabloları + agent metrikleri + SOP uyum skoru.
+  Kaçınılan: Transformer, full RAG pipeline, ARIMA, regresyon egzersizi.
+
+
+================================================================================
+4. NEDEN FİKİR #2 VE #3 DEĞİL? (KARŞILAŞTIRMALI SAVUNMA)
+================================================================================
+
+"RAG Evaluation Harness varken neden EDA seçtiniz?"
+──────────────────────────────────────────────────
+  • RAG eval teknik olarak doğru proje ama sunum retrieval pipeline'a kayar.
+  • Bizim hikâyemiz "doğru dokümanı buluyor muyuz?" değil;
+    "müşteri neden mağdur, operasyon nerede kırılıyor?"
+  • SOP'u projeye dahil ediyoruz — ama araç olarak değil, kanıt olarak.
+  • RAG eval, Fikir #1'in ileride eklenebilecek bir fazı olabilir;
+    capstone'ta fikir önceliği EDA + tutarsızlık denetiminde.
+
+
+"Churn modeli varken neden churn seçmediniz?"
+─────────────────────────────────────────────
+  • Churn verisi güçlü (%61,2 churn-benzeri) ama bundle spesifik değil.
+  • Tenure vs şikayet analizimiz zaten churn baskısını gösteriyor
+    (2,86 → 16,40 şikayet); ek model gereksiz karmaşıklık.
+  • Churn modeli sunumda AUC/F1 anlatmaya iter; iş önerisi zayıf kalır.
+
+
+"Dokümandaki LLM fikirleri (özetleyici, triage, sentiment)?"
+─────────────────────────────────────────────────────────────
+  • Veri bol (2M chat) ama çıktı "bir satır özet" veya "sınıf etiketi".
+  • İş birimine "bu müşteri %72 churn riski" demek yerine
+    "billing şikayetleri %27, agent 29 şablon kullanıyor" demek
+    daha somut ve aksiyon alınabilir.
+
+
+"Regresyon / zaman serisi neden geride?"
+────────────────────────────────────────
+  • bill_amount ~ data_usage korelasyonu 0,617 — bundle fiyatını açıklamaz.
+  • Eksik aylar irregular time series yapıyor; ekstra iş, orta iş değeri.
+  • Guide'da var ama "starting point"; ana problem değil.
+
+
+================================================================================
+5. SEÇTİĞİMİZ YAKLAŞIMIN YAPISI (SUNUM AKIŞI)
+================================================================================
+
+  Bölüm 1 — Bağlam (2 dk)
+    Bundlekom: bundle operatör, 200K abone, 36 ay, 1K SOP.
+
+  Bölüm 2 — Bulgu: Billing baskın (5 dk)
+    Tablo: 39 alt kategori dağılımı.
+    Vurgu: 4 billing alt kategori ~%27; plan_mismatch, unexpected_fee.
+    Fatura sıçraması → billing şikayeti overlap (34.916 vaka).
+
+  Bölüm 3 — Bulgu: Tenure etkisi (3 dk)
+    Tablo: tenure bucket vs ortalama şikayet.
+    Yorum: Uzun süre kalan abone daha çok şikayet — birikimli bundle acısı.
+    Not: Eksik ay = churn, veri kaybı değil.
+
+  Bölüm 4 — Bulgu: Agent tutarsızlığı (5 dk)
+    Metrik: 29 farklı agent şablonu; alt kategori bazında çeşitlilik.
+    Örnek: Aynı plan_mismatch'te farklı agent cevapları (iade / teknik / reset).
+
+  Bölüm 5 — Bulgu: SOP var, uygulanmıyor (3 dk)
+    1000 doküman ↔ 39 alt kategori eşleşmesi.
+    Agent cevabı vs SOP adımları uyum skoru (basit kontrol).
+
+  Bölüm 6 — Öneri (2 dk)
+    • Alt kategori bazında standart agent playbook.
+    • Billing şikayetlerinde öncelikli inceleme süreci.
+    • SOP adımlarının chat'e entegrasyonu (gelecek faz: agent copilot).
+
+
+================================================================================
+6. "BAŞKA ŞEYLER VARKEN NEDEN BU?" — TEK PARAGRAF CEVAP
+================================================================================
+
+  "Dataset Guide 17 farklı proje fikri öneriyor; hepsinin verisi var. Biz
+   billing/bundle kök neden + agent tutarsızlık denetimini seçtik çünkü
+   Bundlekom senaryosunun iki gerçek acı noktasını — fatura şikayeti (~%27)
+   ve agent tutarsızlığı (29 şablon) — aynı hikâyede, üç veri dosyasını
+   birleştirerek kanıtlayabiliyoruz. RAG veya churn modeli teknik olarak
+   yapılabilir ama sunumda model anlatmaya kayar; bizim önceliğimiz
+   tartışılabilir iş fikri. 1000 SOP'u da dahil ediyoruz — bot kurmadan,
+   'bilgi var ama uygulanmıyor' iddiasını sayıyla destekleyerek."
+
+
+================================================================================
+7. ÖZET TABLO — 3 FİKRİN KARŞILAŞTIRMASI
+================================================================================
+
+  Kriter                    | Fikir #1 (Seçilen) | Fikir #2 (RAG Eval) | Fikir #3 (Churn)
+  --------------------------|--------------------|---------------------|------------------
+  İş hikâyesi gücü          | ★★★★★              | ★★★                 | ★★★
+  Veri desteği              | ★★★★★              | ★★★★★               | ★★★★
+  Konuşulabilirlik          | ★★★★★              | ★★★                 | ★★★
+  Teknik yük (düşük=iyi)    | ★★★★★              | ★★★                 | ★★★
+  Bundle senaryosu uyumu    | ★★★★★              | ★★                  | ★★
+  Doküman uyumu             | ★★★★               | ★★★★★               | ★★★★
+  Fark yaratan bulgu        | ★★★★★              | ★★★                 | ★★
+
+  SONUÇ: Fikir #1, özellikle "fikir ön planda + veri kanıtlı + düşük teknik
+         yük" kriterlerinde birinci. Fikir #2 teknik olarak cazip ama sunum
+         profiline uymuyor. Fikir #3 veri destekli ama generic.
+
+
+================================================================================
+8. KAYNAK DOSYALAR
+================================================================================
+
+  Veri:
+    capstone/data/customer.json.gz
+    capstone/data/customer_spending.json.gz
+    capstone/data/customer_complaints.json.gz
+    capstone/data/reference_material.json.gz
+
+  Analiz scriptleri:
+    capstone/analyze.py
+    capstone/option_fit_analysis.py
+
+  Çıktılar:
+    capstone/output/executive_summary.json
+    capstone/output/complaints_by_subcategory.csv
+    capstone/output/tenure_vs_complaints.csv
+    capstone/output/agent_response_diversity.csv
+    capstone/output/option_fit_scores.json
+
+  Rehber:
+    capstone/docs/Bundlekom_Dataset_Guide.docx
+
+================================================================================
+SON
+================================================================================

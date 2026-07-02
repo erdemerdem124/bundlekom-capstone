@@ -1,0 +1,40 @@
+category,subcategory,complaints,unique_first_responses,top_response_count,top_response_share_pct,top_response_sample
+billing,plan_mismatch,146600,29,10720,7.31,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+billing,refund_request,145784,29,10671,7.32,Yapilandirmayi kendi tarafimizdan sifirliyorum; bu birkac dakika surebilir.
+billing,unexpected_fee,145351,29,10570,7.27,Bize ulastiginiz icin tesekkurler. Yasattigimiz sikinti icin uzgunum; hemen inceliyorum.
+billing,overcharge,145307,29,10580,7.28,Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+data,tethering_issue,83505,29,6115,7.32,Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+data,data_limit_exceeded,83432,29,6110,7.32,Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+data,no_data,83352,29,6074,7.29,Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+data,slow_data,82662,29,6024,7.29,Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+coverage,no_signal,76065,29,5608,7.37,Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+coverage,indoor_coverage,75778,29,5547,7.32,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+coverage,weak_signal,75695,29,5580,7.37,Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+coverage,dropped_calls,75152,29,5476,7.29,Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+voice,cannot_make_calls,57262,29,4214,7.36,Yapilandirmayi kendi tarafimizdan sifirliyorum; bu birkac dakika surebilir.
+voice,voicemail_issue,56818,29,4208,7.41,Yapilandirmayi kendi tarafimizdan sifirliyorum; bu birkac dakika surebilir.
+voice,call_quality,56762,29,4228,7.45,Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+voice,one_way_audio,56722,29,4123,7.27,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+connectivity,dns_failure,52351,29,3808,7.27,Bize ulastiginiz icin tesekkurler. Yasattigimiz sikinti icin uzgunum; hemen inceliyorum.
+connectivity,no_internet,52224,29,3791,7.26,Yapilandirmayi kendi tarafimizdan sifirliyorum; bu birkac dakika surebilir.
+connectivity,line_drop,52134,29,3814,7.32,Yapilandirmayi kendi tarafimizdan sifirliyorum; bu birkac dakika surebilir.
+connectivity,intermittent_outage,51976,29,3792,7.3,Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+speed,peak_hour_slowdown,41025,29,2976,7.25,Bir kayit olusturdum; teknik ekibimiz en kisa surede sizinle ilgilenecek.
+speed,slow_download,40842,29,3016,7.38,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+speed,bandwidth_throttling,40459,29,3019,7.46,Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+speed,slow_upload,40335,29,2947,7.31,Bir kayit olusturdum; teknik ekibimiz en kisa surede sizinle ilgilenecek.
+sim_device,esim_setup,30401,29,2230,7.34,Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?
+sim_device,sim_activation,30328,29,2238,7.38,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+sim_device,device_unlock,30185,29,2231,7.39,Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+sim_device,sim_damaged,30062,29,2215,7.37,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+roaming,roaming_charges,25254,29,1869,7.4,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+roaming,roaming_activation,25235,29,1891,7.49,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+roaming,roaming_not_working,25199,29,1848,7.33,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+equipment,faulty_cable,24543,29,1855,7.56,Bir kayit olusturdum; teknik ekibimiz en kisa surede sizinle ilgilenecek.
+equipment,router_malfunction,24385,29,1821,7.47,Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?
+equipment,modem_overheating,24220,29,1772,7.32,Konuyu ilgili ekibe ilettim; 24 saat icinde size geri donus yapacagiz.
+equipment,firmware_issue,24035,29,1754,7.3,Bir kayit olusturdum; teknik ekibimiz en kisa surede sizinle ilgilenecek.
+installation,delayed_installation,13052,29,971,7.44,Bir kayit olusturdum; teknik ekibimiz en kisa surede sizinle ilgilenecek.
+installation,faulty_setup,13012,29,989,7.6,Bir kayit olusturdum; teknik ekibimiz en kisa surede sizinle ilgilenecek.
+installation,relocation_request,12991,29,966,7.44,Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.
+installation,technician_no_show,12850,29,983,7.65,Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.

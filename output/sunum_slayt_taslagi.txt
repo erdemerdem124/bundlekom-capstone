@@ -1,0 +1,437 @@
+================================================================================
+BUNDLEKOM CAPSTONE — SUNUM SLAYT TASLAGI
+================================================================================
+Sure       : 20 dakika (+ 5 dk soru-cevap)
+Hedef kitle: Is birimi + bootcamp juri
+Ton        : Is problemi odakli, veri kanitli, teknik jargon minimum
+Grafikler  : capstone/output/charts/ klasorundeki PNG dosyalari
+
+KULLANIM:
+  Her slayt blogu = 1 slayt. Baslik + icerik + konusma notu + grafik onerisi.
+  PowerPoint / Google Slides / Canva'ya dogrudan kopyalayabilirsiniz.
+
+
+################################################################################
+SLAYT 1 — KAPAK
+################################################################################
+
+BASLIK:
+  Bundlekom Capstone
+  Bundle/Fatura Sikayetleri ve Agent Tutarsizligi Analizi
+
+ALT BASLIK:
+  200.000 abone | 36 ay veri | 2,16 milyon sikayet | 1.000 SOP
+
+KONUSMA NOTU (30 sn):
+  "Bundlekom hayali bir Turk telekom operatoru. Mobil ve ev internetini tek
+   pakette satiyor. Biz bu capstone'da teknik bir demo degil, veriyle
+   desteklenen bir is problemi analizi sunduk."
+
+GRAFIK: Yok (temiz kapak)
+
+
+################################################################################
+SLAYT 2 — BUNDLEKOM NEDIR?
+################################################################################
+
+BASLIK:
+  Senaryo: Bundlekom
+
+ICERIK:
+  • Mobil + ev interneti = tek bundle (ayri satilmiyor)
+  • Cikis yaparsan tum paket iptal
+  • 3 yillik operasyon verisi: Ocak 2023 — Aralik 2025
+  • Musteri sikayetleri + agent sohbetleri + resmi SOP dokumanlari
+
+KONUSMA NOTU (1 dk):
+  "Operatörün elinde dort veri kaynagi var: kim abone, ne oduyor, ne
+   sikayet etti, resmi cozum ne olmali. Capstone'un sorusu: bu dort kaynak
+   bir araya gelince ne ogreniyoruz?"
+
+GRAFIK: Yok (ikon veya basit 4 kutulu sema yeterli)
+
+
+################################################################################
+SLAYT 3 — NE YAPTIK? (YONTEM)
+################################################################################
+
+BASLIK:
+  Yaklasimimiz: Fikir on planda, veri kanitli
+
+ICERIK:
+  Secmediklerimiz:
+    X Full RAG bot  X Churn modeli  X Text classifier
+
+  Yaptiklarimiz:
+    ✓ 2,16M sikayetin kok neden analizi (EDA)
+    ✓ Billing/bundle sikayet yogunlugu olcumu
+    ✓ Agent tutarlilik denetimi (29 sablon tespiti)
+    ✓ SOP uyum skoru (1000 dokuman vs agent cevabi)
+    ✓ Tenure / churn / fatura sicramasi analizi
+
+KONUSMA NOTU (1 dk):
+  "Guide 17 farkli proje oneriyordu. Biz en cok konusulabilir is hikayesini
+   sectik: fatura sikayeti + agent tutarsizligi. Teknik zorluk degil,
+   dogru problem tanimi onceligimizdi."
+
+GRAFIK: secilen_yaklasim_gerekcesi.txt Bolum 7 ozet tablo (istege bagli)
+
+
+################################################################################
+SLAYT 4 — VERI KAPSAMI
+################################################################################
+
+BASLIK:
+  Veri Seti Ozeti
+
+ICERIK:
+  | Kaynak              | Kayit        | Icerik                    |
+  |---------------------|--------------|---------------------------|
+  | customer            | 200.000      | Abone profili             |
+  | customer_spending   | ~4 milyon    | Aylik fatura + GB         |
+  | customer_complaints | 2.163.345    | Sikayet + chat            |
+  | reference_material  | 1.000        | Markdown SOP              |
+
+KONUSMA NOTU (45 sn):
+  "Veri buyuk ama odakli. Her sikayette tam chat var; her alt kategori icin
+   resmi cozum dokumani var. Bu ucunu birlestirmek ana fikrimiz."
+
+GRAFIK: 00_ozet_metrikler.png
+
+
+################################################################################
+SLAYT 5 — BULGU 1: BILLING BASKIN
+################################################################################
+
+BASLIK:
+  Bulgu 1 — Sikayetlerin %27'si Billing (Bundle/Fatura)
+
+ICERIK:
+  • Billing toplam: 583.042 sikayet (%26,95)
+  • Ilk 4 alt kategori TAMAMEN billing:
+      plan_mismatch    → 146.600
+      refund_request   → 145.784
+      unexpected_fee   → 145.351
+      overcharge       → 145.307
+  • Sonraki en yuksek grup data (~%15)
+
+  Yorum: Bundle/fatura, operasyonun bir numarali aci noktasi.
+
+KONUSMA NOTU (2 dk):
+  "Toplam sikayetin dortte biri fatura ile ilgili. plan_mismatch ve
+   unexpected_fee bundle senaryosuyla birebir oturuyor: musteri ne
+   bekledigini bilmiyor veya beklenmedik ucret goruyor. Bu tek basina
+   capstone'un ana bulgusu."
+
+GRAFIK:
+  Birincil : 01_kategori_pasta.png
+  Ikincil  : 02_top10_alt_kategori.png
+
+
+################################################################################
+SLAYT 6 — BULGU 2: TENURE ARTTIKCA SIKAYET ARTIYOR
+################################################################################
+
+BASLIK:
+  Bulgu 2 — Uzun Sure Kalan Abone Daha Cok Sikayet Ediyor
+
+ICERIK:
+  | Abonelik suresi | Abone   | Ort. sikayet |
+  |-----------------|---------|--------------|
+  | 1-6 ay          | 28.144  | 2,86         |
+  | 7-12 ay         | 28.810  | 5,66         |
+  | 13-24 ay        | 53.867  | 9,69         |
+  | 25-35 ay        | 39.560  | 14,77        |
+  | 36 ay (tam)     | 49.619  | 16,40        |
+
+  Yorum: Bundle sorunu birikiyor; erken donemde kucuk, zamanla buyuyor.
+
+KONUSMA NOTU (2 dk):
+  "Yeni abone ayda 3 sikayet, 3 yillik abone 16 sikayet. Bu churn
+   degil ama memnuniyetsizlik birikimi. Uzun sureli aboneler icin
+   proaktif fatura gozden gecirme mantikli."
+
+GRAFIK: 03_tenure_vs_sikayet.png
+
+
+################################################################################
+SLAYT 7 — BULGU 3: 36 AY YOK ≠ VERI KAYBI
+################################################################################
+
+BASLIK:
+  Bulgu 3 — Eksik Ay Veri Kaybi Degil, Abone Omru
+
+ICERIK:
+  • Tam 36 ay verisi olan : 49.619 abone
+  • Kismi gecmisi olan    : 150.381 abone
+  • Churn-benzeri oran    : %61,25
+
+  Dataset Guide diyor ki:
+  "Not every customer has a row for every month — think about why."
+
+  Yorum: Abone gelip gidiyor. Analizi tenure-normalize yaptik.
+
+KONUSMA NOTU (1,5 dk):
+  "Ilk bakista 'veri eksik' sanilabilir. Gercekte operatör 3 yildir
+   calisiyor ama her abone 3 yildir degil. Bu onemli cunku yanlis
+   analiz yanlis karar uretir."
+
+GRAFIK: 04_tenure_dagilimi.png
+
+
+################################################################################
+SLAYT 8 — BULGU 4: AGENT TUTARSIZLIGI
+################################################################################
+
+BASLIK:
+  Bulgu 4 — Agentlar Ayni Soruna Farkli Cevap Veriyor
+
+ICERIK:
+  • 2,16 milyon sikayette yalnizca 29 farkli ilk agent yaniti
+  • En sik 5 sablon tum yanitlarin %36'si
+
+  Ornek — plan_mismatch sikayetinde agent ne diyor?
+    → "24 saat icinde geri donus yapacagiz"
+    → "Modemi yeniden baslatin"
+    → "Teknik ekibe ilettim"
+
+  Fatura/plan sorununa TEKNIK cevap veriliyor.
+
+KONUSMA NOTU (2,5 dk):
+  "Ayni alt kategoride farkli cozum yollari. Biri modem reseti, biri
+   iade, biri teknik ekip. Musteri adalet algisi bozuluyor. Bu
+   operasyonel bir problem — model degil."
+
+GRAFIK: 05_agent_cesitlilik_billing.png
+EK    : agent_examples_billing.txt'den 2-3 ornek metin slayta yapistir
+
+
+################################################################################
+SLAYT 9 — BULGU 5: SOP VAR, UYGULANMIYOR
+################################################################################
+
+BASLIK:
+  Bulgu 5 — 1000 SOP Dokumani Var Ama Sahada Uygulanmiyor
+
+ICERIK:
+  • 1.000 markdown SOP dokumani (disari paylasilmiyor)
+  • 39 alt kategorinin tamami icin eslesen dokuman var
+  • Agent-SOP uyum skoru (basit olcum): %35
+
+  Ne demek?
+    Resmi prosedur belli → agent genel cumleler kullaniyor
+    Bilgi var → operasyon kopuk
+
+KONUSMA NOTU (1,5 dk):
+  "Full RAG bot kurmadik. Ama agent cevabini ilgili SOP adimlariyla
+   karsilastirdik: yalnizca %35 uyum. Yani bilgi tabani bosuna degil
+   ama kullanilmiyor."
+
+GRAFIK:
+  Basit 2 kutulu karsilastirma:
+    [1000 SOP dokumani]  vs  [%35 uyum]
+  veya metin agirlikli slayt (grafik sart degil)
+
+
+################################################################################
+SLAYT 10 — BULGU 6: FATURA SICRAMASI TETIKLEYICI
+################################################################################
+
+BASLIK:
+  Bulgu 6 — Fatura Sicramasi Billing Sikayetini Tetikliyor
+
+ICERIK:
+  • Tespit edilen fatura sicramasi (>%25 artis): 784.334 vaka
+  • Ayni ay billing sikayeti olan               : 87.311 vaka
+  • Oran                                        : %11,13
+
+  Yorum: Beklenmedik fatura artisi → musteri arayor.
+
+KONUSMA NOTU (1 dk):
+  "Bundle fatura sikayetinin tetikleyicisi net: fatura birden artinca
+   musteri arayor. Proaktif bilgilendirme ve on inceleme kuyrugu
+   onerebiliriz."
+
+GRAFIK: 06_aylik_sikayet_trendi.png (trend destegi icin)
+  veya tek buyuk rakam slayti: 87.311
+
+
+################################################################################
+SLAYT 11 — HIKAYE OZETI (TEK SLAYT)
+################################################################################
+
+BASLIK:
+  Tek Cumlelik Hikaye
+
+ICERIK:
+  [Fatura sorunu]
+       ↓
+  [Musteri sikayet ediyor — %27 billing]
+       ↓
+  [Agent tutarsiz cevap veriyor — 29 sablon]
+       ↓
+  [Oysa SOP'ta net prosedur var — %35 uyum]
+       ↓
+  [Operasyonel cozum gerekli]
+
+KONUSMA NOTU (1 dk):
+  "Butun bulgulari birlestirirsek: problem teknik degil, operasyonel.
+   Dogru bilgi var, dogru uygulama yok."
+
+GRAFIK: Akis semasi (ok diyagrami — slaytta elle cizilebilir)
+
+
+################################################################################
+SLAYT 12 — IS ONERILERI
+################################################################################
+
+BASLIK:
+  Oneriler — Is Birimine
+
+ICERIK:
+  1. Billing alt kategorileri icin standart agent playbook
+     (plan_mismatch, unexpected_fee oncelikli)
+
+  2. Fatura sicramasi tespit edilen aboneler → oncelikli inceleme kuyrugu
+     (proaktif arama, %11 overlap kaniti)
+
+  3. Agent KPI: SOP uyum skoru (%35'ten yukari hedef)
+
+  4. 24+ ay aboneler icin bundle fatura gozden gecirme programi
+     (tenure-sikayet birikimi kaniti)
+
+  5. Gelecek faz: SOP-grounded agent copilot (RAG eval)
+
+KONUSMA NOTU (2 dk):
+  "Her oneri bir bulguya bagli. Playbook agent tutarsizligina, kuyruk
+   fatura sicramasina, KPI SOP uyumuna, gozden gecirme tenure
+   analizine karsilik geliyor."
+
+GRAFIK: Yok (madde listesi yeterli)
+
+
+################################################################################
+SLAYT 13 — NEDEN BU SECENEK? (SORU GELIRSE)
+################################################################################
+
+BASLIK:
+  "Baska Secenekler Varken Neden Bu?"
+
+ICERIK:
+  | Secenek           | Neden secmedik              |
+  |-------------------|-----------------------------|
+  | RAG bot           | Sunum tekniğe kayar         |
+  | Churn modeli      | Generic, bundle aciklamaz   |
+  | Text classifier   | Herkes yapiyor, fikir zayif |
+  | Regresyon         | Bundle faturayi aciklamaz   |
+
+  Secilen: Billing EDA + Agent tutarsizlik
+  Cunku: 3 veri kaynagi birlesiyor, is hikayesi guclu, kanit somut.
+
+KONUSMA NOTU (soru gelirse 1 dk):
+  "Detay secilen_yaklasim_gerekcesi.txt dosyasinda. Kisa cevap:
+   veri en cok bu hikayeyi destekliyor ve sunumda tartisabiliriz."
+
+GRAFIK: Yok
+
+
+################################################################################
+SLAYT 14 — KAPANIS / TESEKKUR
+################################################################################
+
+BASLIK:
+  Ozet
+
+ICERIK:
+  ✓ Billing sikayetleri %27 — ana pain point
+  ✓ Tenure arttikca sikayet 6 kat artiyor (2,9 → 16,4)
+  ✓ Agent tutarsizligi olculebilir (29 sablon)
+  ✓ SOP var ama %35 uyum — uygulama kopuk
+  ✓ 5 operasyonel oneri
+
+  Sorular?
+
+KONUSMA NOTU (30 sn):
+  "Ham veriyi is problemine cevirdik. Tesekkurler."
+
+GRAFIK: 00_ozet_metrikler.png (tekrar)
+
+
+================================================================================
+GRAFIK — SLAYT ESLESTIRME TABLOSU
+================================================================================
+
+  Slayt | Dosya                          | Tur
+  ------|--------------------------------|-----
+  4, 14 | charts/00_ozet_metrikler.png   | KPI karti
+  5     | charts/01_kategori_pasta.png   | Pasta
+  5     | charts/02_top10_alt_kategori.png| Yatay bar
+  6     | charts/03_tenure_vs_sikayet.png | Bar + cizgi
+  7     | charts/04_tenure_dagilimi.png  | Histogram
+  8     | charts/05_agent_cesitlilik_billing.png | Gruplu bar
+  10    | charts/06_aylik_sikayet_trendi.png | Cizgi
+
+  Grafikleri yeniden uretmek icin:
+    python capstone/generate_charts.py
+
+
+================================================================================
+20 DAKIKALIK ZAMAN PLANI
+================================================================================
+
+  00:00 - 00:30   Slayt 1-2   Senaryo
+  00:30 - 01:30   Slayt 3-4   Yontem + veri
+  01:30 - 04:00   Slayt 5     Billing baskin (EN ONEMLI)
+  04:00 - 06:00   Slayt 6     Tenure
+  06:00 - 07:30   Slayt 7     36 ay yok
+  07:30 - 10:00   Slayt 8     Agent tutarsizligi (EN ONEMLI)
+  10:00 - 11:30   Slayt 9     SOP uyumu
+  11:30 - 12:30   Slayt 10    Fatura sicramasi
+  12:30 - 13:30   Slayt 11    Hikaye ozeti
+  13:30 - 16:00   Slayt 12    Oneriler
+  16:00 - 17:00   Slayt 13    (yedek / soru)
+  17:00 - 20:00   Slayt 14 + soru-cevap
+
+
+================================================================================
+SIK SORULACAK SORULAR — HAZIR CEVAPLAR
+================================================================================
+
+S: "Neden LLM/RAG kullanmadiniz?"
+C: "Guide RAG oneriyor ama capstone hedefimiz teknik demo degil. SOP'u
+    kanit olarak kullandik (%35 uyum). RAG gelecek faz."
+
+S: "200 abone demistiniz, 200K var?"
+C: "Veride 200.000 abone var. Guide'da da boyle yaziyor."
+
+S: "36 ay eksik veri problem degil mi?"
+C: "Hayir. Guide explicitly diyor: think about why. Churn ve yeni
+    abonelik. 150K abonede kismi gecmis normal."
+
+S: "Agent tutarsizligi nasil olctunuz?"
+C: "Ayni alt kategoride kac farkli ilk agent yaniti var + en sik
+    sablonlarin payi. Billing'de plan_mismatch'e modem reseti veya
+    teknik ekip yaniti veriliyor — fatura sorununa teknik cevap."
+
+S: "Churn modeli neden yok?"
+C: "Churn verisi guclu (%61) ama bundle spesifik degil. Tenure analizi
+    zaten churn baskisini gosteriyor. Is hikayesi odakli kaldik."
+
+S: "Sonraki adim ne?"
+C: "Agent playbook + fatura sicramasi kuyrugu (hemen). Agent copilot
+    + RAG eval (gelecek faz)."
+
+
+================================================================================
+DOSYA REFERANSLARI (SUNUM YANINDA TUTUN)
+================================================================================
+
+  capstone/output/yapilanlar.txt
+  capstone/output/secilen_yaklasim_gerekcesi.txt
+  capstone/output/agent_examples_billing.txt
+  capstone/output/executive_summary.json
+  capstone/output/charts/*.png
+
+================================================================================
+SON
+================================================================================

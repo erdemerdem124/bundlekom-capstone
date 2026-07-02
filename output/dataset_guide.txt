@@ -1,0 +1,132 @@
+Bundlekom Capstone — Dataset Guide
+Version: 2026-07-02  ·  Docs language: English  ·  Data content language: Turkish
+1. The Scenario
+Bundlekom is a fictional Turkish telecom operator selling mobile + broadband as a single bundled subscription. 
+You are handed three years of operational data (Jan 2023 → Dec 2025) for 200.000 customers: who they are, what they pay and use, and every support conversation they had. 
+You also get a knowledge base of 1,000 support articles.
+Your job in the capstone is to turn this raw data into something useful — an analytics insight, a predictive model, a retrieval-augmented assistant, or an LLM-powered tool. This guide explains the data and gives concrete starting points for AI / LLM, RAG, ML, and classical (statistical) machine learning projects.
+2. The Files
+Important — these are NOT plain JSON arrays.
+File
+Format
+Records
+What it is
+customer.json
+JSONL (one object per line)
+200.000
+Customer master data
+customer_spending.json
+JSONL
+4 million rows
+Monthly bill + data usage
+customer_complaints.json
+JSONL
+2 million rows
+Complaints with full chat transcripts
+reference_material.json
+Concatenated pretty-printed JSON
+1,000
+Support knowledge-base articles (Markdown, Turkish)
+2. Schema Detail
+2.1  customer.json — who the customer is
+Field
+Type
+Notes
+customer_id
+int
+Unique key, joins everything
+city
+string
+8 cities
+birth_year
+int
+1944–2005
+2.2  customer_spending.json — monthly financials &amp; usage
+One row per customer per billing month.
+Field
+Type
+Notes
+customer_id
+int
+FK → customer
+billing_year_month
+string "YYYYMM"
+Range 202301–202512 (36 months)
+bill_amount
+float
+Monthly bill (currency units, unrounded)
+data_usage
+float
+Data used in GB. Field is data_usage, NOT data_usage_gb
+Note: not every customer has a row for every month — think about the reason. treat this as an irregular time series and handle gaps.
+2.3  customer_complaints.json — support interactions
+One row per complaint, each containing a full chat transcript (Turkish).
+Field
+Type
+Notes
+customer_id
+int
+FK → customer
+billing_year_month
+string "YYYYMM"
+Month the complaint occurred
+problem_category
+string
+10 values (see below)
+problem_subcategory
+string
+39 values (e.g. overcharge, no_signal)
+chat_history
+list of turns
+The conversation
+Each turn in chat_history:
+Field
+Type
+Notes
+history_id
+int
+Monotonic within a conversation (turn order)
+site
+string
+"customer" or "agent"
+text
+string
+Message text (Turkish)
+Average 4.6 turns per complaint.
+Category distribution: billing · data · coverage · voice · connectivity · speed · sim_device · equipment · roaming · installation.
+Top subcategories: unexpected_fee, refund_request, overcharge, plan_mismatch, no_data, data_limit_exceeded, tethering_issue, slow_data, no_signal …
+{"customer_id": 1, "billing_year_month": "202302", "problem_category": "data", "problem_subcategory": "no_data", "chat_history": [   {"history_id": 1, "site": "customer",    "text": "Mobil veri baglantim hic calismiyor..."},   {"history_id": 2, "site": "agent",    "text": "Bir kayit olusturdum, teknik ekibimiz ilgilenecek."} ]}
+2.4  reference_material.json — knowledge base (for RAG)
+1,000 Markdown support articles.
+Field
+Type
+Notes
+document_id
+string
+e.g. DOC000001. Keys are document_id + content, NOT text
+content
+string
+Markdown: # Title, **Kategori:**, ## Sorun, ## Cozum Adimlari, ## Notlar
+The article text maps loosely onto the same problem categories/subcategories used in complaints — this is your bridge between a customer's issue and the official resolution steps.
+5. Example Ideas 
+5.1  Generative AI / LLM
+Complaint auto-summarizer: feed chat_history to an LLM → 1-line summary + resolved/unresolved flag + suggested next action.
+Auto-triage &amp; routing: classify a raw Turkish message into problem_category / problem_subcategory zero-/few-shot; compare against ground-truth labels.
+Agent copilot: given a live customer message, draft a polite Turkish reply grounded in the knowledge base (leads into RAG).
+Sentiment / churn-risk scoring: have an LLM rate frustration per conversation, then correlate with spending drop-off.
+5.2  RAG (Retrieval-Augmented Generation)
+The 1,000 reference_material docs are purpose-built for this.
+Support assistant: embed each content doc → vector store → retrieve top-k for a complaint → LLM answers with grounded resolution steps, citing document_id.
+Evaluation harness: because complaints carry problem_subcategory, check whether retrieval surfaces the matching article (precision@k).
+Self-service bot: turn the KB into a customer-facing FAQ bot; measure deflection (complaints solvable without an agent).
+5.3  ML (modern / representation learning)
+Churn prediction: engineer features from spending trends + complaint frequency/recency → predict whether usage/billing stops.
+Complaint text classifier: train a multilingual transformer (or embeddings + classifier) on chat_history → predict problem_category; 
+Segmentation / embeddings: cluster customers from combined behavioral + textual embeddings.
+Anomaly detection: flag abnormal bill_amount or data_usage jumps that precede a billing complaint.
+5.4  Classical / statistical machine learning
+Regression: predict bill_amount from data_usage, city, and age; interpret coefficients.
+Logistic regression / decision tree: interpretable churn baseline using tabular aggregates (avg bill, total complaints, months active).
+Time-series forecasting: ARIMA / exponential smoothing on monthly data_usage or bill_amount, per customer or per city.
+Cohort &amp; EDA: complaint rate by city and age band; category mix over time; correlation between billing complaints and bill changes.
+Association analysis: which problem_category values co-occur for the same customer within a quarter.

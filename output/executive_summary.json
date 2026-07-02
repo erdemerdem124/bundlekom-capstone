@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-07-03 00:21",
+  "customers_total": 200000,
+  "complaints_total": 2163345,
+  "billing_complaints_total": 583042,
+  "billing_complaint_share_pct": 26.95,
+  "customers_full_36_months": 49619,
+  "customers_partial_history": 150381,
+  "churn_like_pct": 61.25,
+  "reference_documents": 1000,
+  "reference_subcategories": 39,
+  "unique_agent_templates_global": 29,
+  "agent_top5_share_pct": 36.03,
+  "sop_match_pct": 35.04,
+  "billing_sop_match_pct": 35.07,
+  "bill_jumps": 784334,
+  "bill_jump_with_billing_complaint": 87311,
+  "bill_jump_complaint_share_pct": 11.13,
+  "tenure_complaints": {
+    "25-35 ay": {
+      "customers": 39560,
+      "avg_complaints": 14.77,
+      "median_complaints": 14.0
+    },
+    "7-12 ay": {
+      "customers": 28810,
+      "avg_complaints": 5.66,
+      "median_complaints": 5.0
+    },
+    "13-24 ay": {
+      "customers": 53867,
+      "avg_complaints": 9.69,
+      "median_complaints": 9
+    },
+    "1-6 ay": {
+      "customers": 28144,
+      "avg_complaints": 2.86,
+      "median_complaints": 2.0
+    },
+    "36 ay (tam)": {
+      "customers": 49619,
+      "avg_complaints": 16.4,
+      "median_complaints": 16
+    }
+  },
+  "top_subcategories": [
+    {
+      "category": "billing",
+      "subcategory": "plan_mismatch",
+      "count": 146600
+    },
+    {
+      "category": "billing",
+      "subcategory": "refund_request",
+      "count": 145784
+    },
+    {
+      "category": "billing",
+      "subcategory": "unexpected_fee",
+      "count": 145351
+    },
+    {
+      "category": "billing",
+      "subcategory": "overcharge",
+      "count": 145307
+    },
+    {
+      "category": "data",
+      "subcategory": "tethering_issue",
+      "count": 83505
+    },
+    {
+      "category": "data",
+      "subcategory": "data_limit_exceeded",
+      "count": 83432
+    },
+    {
+      "category": "data",
+      "subcategory": "no_data",
+      "count": 83352
+    },
+    {
+      "category": "data",
+      "subcategory": "slow_data",
+      "count": 82662
+    },
+    {
+      "category": "coverage",
+      "subcategory": "no_signal",
+      "count": 76065
+    },
+    {
+      "category": "coverage",
+      "subcategory": "indoor_coverage",
+      "count": 75778
+    }
+  ],
+  "top_agent_responses": [
+    {
+      "text": "Konuyu ilgili ekibe ilettim, 24 saat icinde size geri donus yapacagiz.",
+      "count": 156291
+    },
+    {
+      "text": "Yapilandirmayi kendi tarafimizdan sifirliyorum, bu birkac dakika surebilir.",
+      "count": 156215
+    },
+    {
+      "text": "Sorunu anladim. Hattinizi kontrol edebilmem icin hesap bilgilerinizi dogrular misiniz?",
+      "count": 155910
+    },
+    {
+      "text": "Baglantiniz uzerinde hizli bir tani calistirdim ve bazi anormallikler goruyorum.",
+      "count": 155586
+    },
+    {
+      "text": "Modeminizi yeniden baslatip sorunun devam edip etmedigini bana bildirir misiniz?",
+      "count": 155373
+    },
+    {
+      "text": "Bir kayit olusturdum, teknik ekibimiz en kisa surede sizinle ilgilenecek.",
+      "count": 155129
+    },
+    {
+      "text": "Bize ulastiginiz icin tesekkurler. Yasattigimiz sikinti icin uzgunum, hemen inceliyorum.",
+      "count": 154948
+    },
+    {
+      "text": "Yasanan magduriyet icin hesabiniza bir telafi taniminlamayi degerlendiriyorum.",
+      "count": 88339
+    },
+    {
+      "text": "Sizi kaybetmek istemeyiz; konuyu ivedilikle teknik ekibin ust siraya aldirdim.",
+      "count": 88110
+    },
+    {
+      "text": "Sadakatiniz bizim icin cok degerli; sorununuzu en kisa surede cozecegiz.",
+      "count": 87968
+    }
+  ]
+}
